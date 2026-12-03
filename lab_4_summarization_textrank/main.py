@@ -241,9 +241,7 @@ class SentencePreprocessor:
         """
         if not isinstance(text, str):
             raise IncorrectArgumentError("Incorrect input value")
-        text = text.replace("\n", " ")
-        while "  " in text:
-            text = text.replace("  ", " ")
+        text = " ".join(text.split())
         sentences = []
         sentence = ""
         for i in range(len(text)):
